@@ -4,9 +4,29 @@ The `bsn ModuleStore` comes with a command-line application, which allows to per
 
 # Overview
 
-After starting the application, a prompt is displayed. Help is available for all commands, just type the command followed by a `?`. ``` modulestore> ? The following commands are available:
+After starting the application, a prompt is displayed. Help is available for all commands, just type the command followed by a `?`.
 
-Commands in this context: ? - Displays a list of the available commands. add - Adds a configuration entry to a list of entries. assembly - Manage scripts in assemblies. bye - Exits the program. database - Database server operations. delete - Deletes a configuration entry from a list of entries. difference - Shows the difference between the database and the scripts dump - Dump all relevant database objects exit - Exits the program. help - Displays a list of the available commands. install - Generate or execute SQL statements to install a source quit - Exits the program. set - Updates configuration settings. show - Displays configuration information. ``` The most used operations are found in the database and in the assembly context.
+```
+modulestore> ?
+The following commands are available:
+
+Commands in this context:
+ ?              - Displays a list of the available commands.
+ add            - Adds a configuration entry to a list of entries.
+ assembly       - Manage scripts in assemblies.
+ bye            - Exits the program.
+ database       - Database server operations.
+ delete         - Deletes a configuration entry from a list of entries.
+ difference     - Shows the difference between the database and the scripts
+ dump           - Dump all relevant database objects
+ exit           - Exits the program.
+ help           - Displays a list of the available commands.
+ install        - Generate or execute SQL statements to install a source
+ quit           - Exits the program.
+ set            - Updates configuration settings.
+ show           - Displays configuration information.
+```
+The most used operations are found in the database and in the assembly context.
 
 ## Usage tips
 
@@ -24,9 +44,19 @@ Type `database` to enter the database context. Here is a list of the most common
 
 ## `connect`
 
-Connects to a database on the specified server. You can get some brief information about the database by typing in `show server` at any time. ``` modulestore database> connect localhost Test Connected to database Test on server localhost
+Connects to a database on the specified server. You can get some brief information about the database by typing in `show server` at any time.
 
-modulestore database> show server Server: localhost Database: Test (exists: True) Connected: True Connection string: Data Source=localhost;Initial Catalog=Test;Integrated Security=SSPI; Database Type: Other ```
+```
+modulestore database> connect localhost Test
+Connected to database Test on server localhost
+
+modulestore database> show server
+Server: localhost
+Database: Test (exists: True)
+Connected: True
+Connection string: Data Source=localhost;Initial Catalog=Test;Integrated Security=SSPI;
+Database Type: Other
+```
 
 ## `show schema` / `set schema`
 
@@ -56,11 +86,18 @@ The assembly context allows you to load any assembly which uses the `ModuleStore
 
 Load an assembly. The assembly is loaded for reflection only in a dedicated AppDomain, so that it can easily be unloaded again, and there is no risk of unwanted code execution.
 
-As an example, the `bsn.ModuleStore.dll` can be loaded, since it contains embedded SQL: ``` modulestore assembly> load filename: bsn.ModuleStore.dll
+As an example, the `bsn.ModuleStore.dll` can be loaded, since it contains embedded SQL: 
+```
+modulestore assembly> load
+ filename: bsn.ModuleStore.dll
 
-modulestore assembly> dump assembly -- Inventory hash: 8C-95-10-04-A9-0B-D7-A8-84-A1-C1-C7-42-9E-3E-06-4C-F5-A6-1A
+modulestore assembly> dump assembly
+-- Inventory hash: 8C-95-10-04-A9-0B-D7-A8-84-A1-C1-C7-42-9E-3E-06-4C-F5-A6-1A
 
--- Object hash: 51-DB-6D-1E-09-12-39-23-48-5A-8A-96-6F-3D-67-08-A2-18-5D-91 CREATE CLUSTERED INDEX [IX_tblModule_Cluster] ON [tblModule] ( ...... (several DB objects) ```
+-- Object hash: 51-DB-6D-1E-09-12-39-23-48-5A-8A-96-6F-3D-67-08-A2-18-5D-91
+CREATE CLUSTERED INDEX [IX_tblModule_Cluster] ON [tblModule] (
+...... (several DB objects)
+```
 
 # Global commands
 
